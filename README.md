@@ -1,64 +1,99 @@
-# Pipeline de Integração Contínua com GitHub Actions, Mocha e Mochawesome para geração de relatórios
+# CI Pipeline with GitHub Actions, Mocha and Mochawesome
 
-## Objetivo
-
-Este projeto implementa uma pipeline de Integração Contínua (CI) utilizando GitHub Actions para execução de testes automatizados com Mocha e utilização do Mochaawesome para geração de relatórios.
-
-A pipeline foi configurada para executar os testes unitários de um projeto desenvolvido em outra disciplina da pós-graduação e gerar relatórios automaticamente a cada execução.
+🇺🇸 [English](#english) · 🇧🇷 [Português](#português)
 
 ---
 
-## Tecnologias utilizadas
+## English
 
-- Node.js
-- Mocha
-- Mochawesome
-- GitHub Actions
+A continuous integration pipeline built with GitHub Actions that runs automated tests with Mocha and publishes Mochawesome reports on every run. Built as the final project of the CI/CD course in my postgraduate program in Test Automation.
+
+The pipeline runs the unit tests of a library management project (`src/`, `test/gerenciarBiblioteca.test.js`) developed in another course of the program.
+
+### Tech stack
+
+| Area | Tools |
+|---|---|
+| Runtime | Node.js |
+| Test runner | Mocha |
+| Reporting | Mochawesome (HTML and JSON) |
+| CI | GitHub Actions |
+
+### Triggers
+
+The pipeline runs:
+
+- on every push to `master`
+- manually (`workflow_dispatch`)
+- on a schedule, every day at 13:05 São Paulo time (cron in UTC)
+
+### Pipeline steps
+
+1. Checks out the repository
+2. Sets up Node.js
+3. Installs dependencies with `npm ci`, using `package-lock.json` for reproducible installs
+4. Runs the tests with `npm test` (Mocha with the Mochawesome reporter)
+5. Generates the test report in HTML and JSON
+6. Uploads the report as a pipeline artifact, available for download after each run
+
+### Running locally
+
+```bash
+npm ci
+npm test
+```
+
+### Concepts applied
+
+- Continuous Integration with GitHub Actions workflows
+- Multiple triggers: push, manual and scheduled
+- Clean, reproducible installs with `npm ci`
+- Test reports stored as CI artifacts
 
 ---
 
-## Solução implementada
+## Português
 
-A pipeline foi criada utilizando GitHub Actions e executa automaticamente os testes do projeto em três cenários de pipeline diferentes.
+Pipeline de Integração Contínua com GitHub Actions que executa testes automatizados com Mocha e publica relatórios do Mochawesome a cada execução. Trabalho de conclusão da disciplina de CI/CD da minha pós-graduação em Automação de Testes.
 
-### Gatilhos configurados
+A pipeline executa os testes unitários de um projeto de gerenciamento de biblioteca (`src/`, `test/gerenciarBiblioteca.test.js`) desenvolvido em outra disciplina da pós.
 
-A pipeline é executada quando:
+### Tecnologias
 
-- Há um push na branch `master`
-- É executada manualmente (workflow_dispatch)
-- É executada de forma agendada (schedule)
+| Área | Ferramentas |
+|---|---|
+| Ambiente | Node.js |
+| Execução dos testes | Mocha |
+| Relatórios | Mochawesome (HTML e JSON) |
+| CI | GitHub Actions |
 
-O agendamento foi configurado via cron (em UTC) para execução diária às 13:05 no horário de São Paulo (UTC-3)
+### Gatilhos
 
----
+A pipeline roda:
 
-## Fluxo da pipeline
+- a cada push na branch `master`
+- manualmente (`workflow_dispatch`)
+- de forma agendada, todos os dias às 13h05 no horário de São Paulo (cron em UTC)
 
-A execução segue os seguintes passos:
+### Etapas da pipeline
 
-1. Checkout do código do repositório, garantindo a versão mais recente do projeto.
-2. Configuração do Node.js no ambiente de execução.
-3. Instalação das dependências com `npm ci`, garantindo que todas as dependências sejam instaladas exatamente conforme definido no arquivo `package-lock.json`, tornando a execução reproduzível e consistente.
-4. Execução dos testes automatizados com `npm test`, comando definido no arquivo `package.json` para executar os testes com Mocha utilizando o reporter Mochawesome, responsável por gerar o relatório de execução.
-5. Geração do relatório de testes nos formatos HTML e JSON.
-6. Armazenamento do relatório como artifact na pipeline para consulta e download após a execução.
+1. Checkout do repositório
+2. Configuração do Node.js
+3. Instalação das dependências com `npm ci`, usando o `package-lock.json` para instalações reproduzíveis
+4. Execução dos testes com `npm test` (Mocha com o reporter Mochawesome)
+5. Geração do relatório em HTML e JSON
+6. Upload do relatório como artifact da pipeline, disponível para download após cada execução
 
----
+### Como executar
 
-## Relatório de testes
+```bash
+npm ci
+npm test
+```
 
-O Mochawesome gera automaticamente relatórios nos formatos HTML e JSON após a execução dos testes.
+### Conceitos aplicados
 
-Esses relatórios são armazenados como artifact no GitHub Actions, permitindo sua consulta após a execução da pipeline.
-
----
-
-## Conceitos utilizados
-
-- Integração Contínua (CI)
-- Automação de testes
-- GitHub Actions (Workflows)
-- Execução de pipelines com múltiplos gatilhos (push, manual e schedule)
-- Instalação de dependências em ambiente isolado (npm ci)
-- Geração e armazenamento de artifacts em CI/CD
+- Integração Contínua com workflows do GitHub Actions
+- Múltiplos gatilhos: push, manual e agendado
+- Instalação limpa e reproduzível com `npm ci`
+- Relatórios de teste armazenados como artifacts
